@@ -3,7 +3,8 @@ import type { Project } from "@/types/project";
 export const PROJECTS: Project[] = [
   {
     slug: "vibecalendar",
-    title: "VibeCalendar — Habit Tracker",
+    title: "VibeCalendar",
+    subtitle: "Habit tracker",
     description:
       "A minimal, fast habit tracker with streaks, analytics, and a calendar-first view. Built for daily consistency without the noise.",
     longDescription:
@@ -25,6 +26,9 @@ export const PROJECTS: Project[] = [
       "React",
       "TailwindCSS",
     ],
+    stack: "Next.js · Supabase · Framer",
+    year: "2025",
+    kind: "calendar",
     liveUrl: "https://vibehabitsnew.vercel.app/",
     role: "Solo build — designed, developed, and deployed end to end.",
     challenge:
@@ -34,9 +38,10 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: "hotel-iq",
-    title: "HotelIQ — Hotel Enrichment & Research Assistant",
+    title: "HotelIQ",
+    subtitle: "Enrichment + research assistant",
     description:
-      "An AI-powered SaaS that enriches hotel data with ratings, room details, facilities, and transit info, then lets you query it through a conversational chatbot.",
+      "AI-powered SaaS that enriches hotel data with ratings, rooms, facilities and transit — then lets you query it in natural language.",
     longDescription:
       "HotelIQ is a hotel data enrichment platform that automatically gathers and structures detailed information for thousands of hotels. It scrapes Booking.com for ratings and reviews, runs targeted web searches to extract room counts, connecting/family room availability, facilities, and nearby transit distances, then uses AI to generate concise, curated hotel summaries.\n\nAll enriched data is cached in a PostgreSQL database and served through a chatbot interface — type a query like \"family hotels in Barcelona\" and get a live, structured table of results with every data point surfaced cleanly.",
     thumbnail: "/images/hotel-iq-thumbnail.png",
@@ -51,6 +56,9 @@ export const PROJECTS: Project[] = [
       "Groq",
       "Vercel",
     ],
+    stack: "Node · Playwright · Groq",
+    year: "2025",
+    kind: "chat",
     liveUrl: "https://vit-saas-1.vercel.app/",
     role: "Solo build.",
     challenge:

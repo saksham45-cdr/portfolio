@@ -1,52 +1,82 @@
-import Container from "@/components/layout/Container";
-import ScrollReveal from "@/components/ui/ScrollReveal";
-import Tag from "@/components/ui/Tag";
-import { SKILLS } from "@/lib/constants";
+"use client";
+
+import { motion, useReducedMotion } from "framer-motion";
+
+import { fadeUpVariants, VIEWPORT_ONCE } from "@/lib/animations";
+import { ABOUT_COPY, NOW_LIST, SITE_METADATA, SKILLS } from "@/lib/constants";
 
 export default function About() {
+  const reduced = useReducedMotion();
+  const inView = (i: number) =>
+    reduced
+      ? {}
+      : {
+          variants: fadeUpVariants,
+          custom: i,
+          initial: "hidden" as const,
+          whileInView: "visible" as const,
+          viewport: VIEWPORT_ONCE,
+        };
+
   return (
-    <section id="about" className="py-24 md:py-32">
-      <Container>
-        <div className="grid grid-cols-1 gap-12 md:grid-cols-3 md:gap-16">
-          <ScrollReveal>
-            <span className="text-xs uppercase tracking-wider text-[var(--text-secondary)]">
+    <section id="about" className="section">
+      <div className="container-x">
+        <header className="section-head">
+          <motion.div {...inView(0)}>
+            <span className="eyebrow" style={{ marginBottom: 18, display: "inline-flex" }}>
               About
             </span>
-            <h2 className="mt-4 text-2xl font-semibold tracking-tight md:text-3xl">
-              Background.
+            <h2 className="section-title">
+              Engineering
+              <br />
+              <span className="serif-it">small, careful</span>
+              <br />
+              software.
             </h2>
-          </ScrollReveal>
-
-          <ScrollReveal className="md:col-span-2" delay={0.15}>
-            <div className="space-y-4 text-base leading-relaxed text-[var(--text-secondary)]">
-              <p>
-                Developer focused on building products that are fast, focused,
-                and useful. I work across the stack — Java and Python on the
-                backend, JavaScript and TypeScript on the frontend — and I care
-                about shipping things that actually work.
-              </p>
-              <p>
-                Currently building at the intersection of AI and everyday
-                utility. My projects tend to start as tools I wanted myself and
-                grow into something worth sharing.
-              </p>
+          </motion.div>
+          <motion.div className="section-counter" {...inView(1)}>
+            <div>Independent</div>
+            <div style={{ marginTop: 8, color: "var(--text-mute)" }}>
+              {SITE_METADATA.location}
             </div>
+          </motion.div>
+        </header>
 
-            <div className="mt-10">
-              <span className="text-xs uppercase tracking-wider text-[var(--text-secondary)]">
-                Skills
-              </span>
-              <ul className="mt-4 flex flex-wrap gap-2" role="list">
-                {SKILLS.map((skill) => (
-                  <li key={skill}>
-                    <Tag>{skill}</Tag>
-                  </li>
+        <div className="about-grid">
+          <motion.div className="about-prose" {...inView(0)}>
+            <p>{ABOUT_COPY.lead}</p>
+            <p>{ABOUT_COPY.body}</p>
+            <p style={{ marginTop: 28 }}>
+              <span className="serif-it" style={{ fontSize: "1.4em", color: "var(--accent)" }}>&ldquo;</span>
+              <em>{ABOUT_COPY.quote}</em>
+              <span className="serif-it" style={{ fontSize: "1.4em", color: "var(--accent)" }}>&rdquo;</span>
+            </p>
+          </motion.div>
+
+          <aside className="about-side">
+            <motion.div className="about-card" {...inView(1)}>
+              <div className="label">Stack</div>
+              <div className="skills">
+                {SKILLS.map((s) => (
+                  <span key={s} className="skill">{s}</span>
                 ))}
-              </ul>
-            </div>
-          </ScrollReveal>
+              </div>
+            </motion.div>
+
+            <motion.div className="about-card" {...inView(2)}>
+              <div className="label">Currently</div>
+              <div className="now-list">
+                {NOW_LIST.map((row) => (
+                  <div key={row.k} className="now-row">
+                    <div className="k">{row.k}</div>
+                    <div className="v">{row.v}</div>
+                  </div>
+                ))}
+              </div>
+            </motion.div>
+          </aside>
         </div>
-      </Container>
+      </div>
     </section>
   );
 }

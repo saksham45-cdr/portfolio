@@ -1,70 +1,90 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 
-import Container from "@/components/layout/Container";
-import {
-  heroContainerVariants,
-  heroItemVariants,
-  scrollBounceConfig,
-} from "@/lib/animations";
+import Avatar from "@/components/ui/Avatar";
+import LineReveal from "@/components/ui/LineReveal";
+import { fadeUpVariants, VIEWPORT_ONCE } from "@/lib/animations";
+import { HERO_INTRO, SITE_METADATA } from "@/lib/constants";
+import { useTzClock } from "@/lib/hooks/useTzClock";
+
+function StatusPill() {
+  const [head, rest] = SITE_METADATA.availability.split("·").map((s) => s.trim());
+  return (
+    <span className="status-pill">
+      <span className="live anim-pulse" aria-hidden="true" />
+      <span><strong>{head}</strong>{rest ? ` · ${rest}` : ""}</span>
+    </span>
+  );
+}
+
+function ScrollCue() {
+  return (
+    <div className="scroll-cue" aria-hidden="true">
+      <span>Scroll</span>
+      <span className="bar"><span className="anim-scroll-cue" style={{ position: "absolute", inset: 0, background: "var(--text-primary)" }} /></span>
+    </div>
+  );
+}
 
 export default function Hero() {
+  const time = useTzClock(SITE_METADATA.timezone);
+  const reduced = useReducedMotion();
+  const fadeUpProps = (i: number) =>
+    reduced
+      ? {}
+      : {
+          variants: fadeUpVariants,
+          custom: i,
+          initial: "hidden" as const,
+          whileInView: "visible" as const,
+          viewport: VIEWPORT_ONCE,
+        };
+
   return (
-    <motion.section
-      id="hero"
-      className="relative flex min-h-screen items-center pt-16"
-      variants={heroContainerVariants}
-      initial="hidden"
-      animate="visible"
-    >
-      <Container>
-        <motion.h1
-          className="text-4xl font-semibold leading-none tracking-tight md:text-5xl lg:text-7xl"
-          variants={heroItemVariants}
-        >
-          Developer.
-          <br />
-          Builder.
-          <br />
-          Designer.
-        </motion.h1>
+    <section id="home" className="hero">
+      <div className="container-x">
+        <div className="hero-meta">
+          <motion.div {...fadeUpProps(0)}>
+            <StatusPill />
+          </motion.div>
+          <motion.div {...fadeUpProps(1)}>
+            <Avatar initials="SK" tag="the dev" />
+          </motion.div>
+        </div>
 
-        <motion.p
-          className="mt-6 max-w-xl text-base leading-relaxed text-[var(--text-secondary)] md:text-lg"
-          variants={heroItemVariants}
-        >
-          Crafting performant, minimal interfaces with a focus on experience and
-          craft.
-        </motion.p>
-      </Container>
+        <h1 className="hero-headline">
+          <LineReveal delayIndex={0}>Developer.</LineReveal>
+          <span className="indent" style={{ display: "block" }}>
+            <LineReveal delayIndex={1}>
+              Builder<span className="serif-it"> &amp; </span>designer.
+            </LineReveal>
+          </span>
+          <LineReveal delayIndex={2}>
+            <span className="serif-it">Shipping</span> quietly.
+          </LineReveal>
+        </h1>
 
-      <motion.div
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 text-[var(--text-secondary)]"
-        variants={heroItemVariants}
-        aria-hidden="true"
-      >
-        <motion.div
-          animate={scrollBounceConfig.animate}
-          transition={scrollBounceConfig.transition}
-        >
-          <svg
-            width="20"
-            height="20"
-            viewBox="0 0 20 20"
-            fill="none"
-            aria-hidden="true"
-          >
-            <path
-              d="M5 7.5L10 12.5L15 7.5"
-              stroke="currentColor"
-              strokeWidth="1.5"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </svg>
-        </motion.div>
-      </motion.div>
-    </motion.section>
+        <div className="hero-footer">
+          <motion.div className="col" {...fadeUpProps(4)}>
+            <span className="eyebrow">Currently</span>
+            <p>{HERO_INTRO}</p>
+          </motion.div>
+          <motion.div className="col center" {...fadeUpProps(5)}>
+            <ScrollCue />
+          </motion.div>
+          <motion.div className="col right" {...fadeUpProps(6)}>
+            <span className="eyebrow">
+              {SITE_METADATA.location}
+              {time ? ` · ${time}` : ""}
+            </span>
+            <p>
+              Independent developer. Working solo, end to end, on a small
+              number of careful products.
+            </p>
+          </motion.div>
+        </div>
+      </div>
+    </section>
   );
 }

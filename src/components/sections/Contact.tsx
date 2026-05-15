@@ -1,108 +1,83 @@
-import Container from "@/components/layout/Container";
-import ScrollReveal from "@/components/ui/ScrollReveal";
+"use client";
+
+import { motion, useReducedMotion } from "framer-motion";
+
+import Magnetic from "@/components/ui/Magnetic";
+import { fadeUpVariants, VIEWPORT_ONCE } from "@/lib/animations";
 import { CONTACT_EMAIL, SOCIAL_LINKS } from "@/lib/constants";
 
-const inputClass =
-  "w-full rounded-sm border border-[var(--border)] bg-[var(--bg-secondary)] px-4 py-3 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-secondary)] transition-colors duration-150 focus:border-[var(--text-secondary)]";
-
-const labelClass =
-  "mb-2 block text-xs uppercase tracking-wider text-[var(--text-secondary)]";
+function ArrowOut() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+      <path
+        d="M4 14 L14 4 M6 4 H14 V12"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
 
 export default function Contact() {
+  const reduced = useReducedMotion();
+  const inView = (i: number) =>
+    reduced
+      ? {}
+      : {
+          variants: fadeUpVariants,
+          custom: i,
+          initial: "hidden" as const,
+          whileInView: "visible" as const,
+          viewport: VIEWPORT_ONCE,
+        };
+
   return (
-    <section id="contact" className="py-24 md:py-32">
-      <Container>
-        <div className="grid grid-cols-1 gap-12 md:grid-cols-3 md:gap-16">
-          <ScrollReveal>
-            <span className="text-xs uppercase tracking-wider text-[var(--text-secondary)]">
-              Contact
-            </span>
-            <h2 className="mt-4 text-2xl font-semibold tracking-tight md:text-3xl">
-              Get in touch.
-            </h2>
-          </ScrollReveal>
+    <section id="contact" className="contact">
+      <div className="container-x">
+        <div className="contact-stage">
+          <motion.div className="contact-eyebrow" {...inView(0)}>
+            Let&apos;s make something
+          </motion.div>
+          <motion.h2 className="contact-headline" {...inView(1)}>
+            Got an idea
+            <br />
+            worth <em>building?</em>
+          </motion.h2>
 
-          <ScrollReveal className="md:col-span-2" delay={0.15}>
-            <form
-              action={`mailto:${CONTACT_EMAIL}`}
-              method="post"
-              encType="text/plain"
-              className="space-y-5"
-            >
-              <div>
-                <label htmlFor="contact-name" className={labelClass}>
-                  Name
-                </label>
-                <input
-                  id="contact-name"
-                  name="name"
-                  type="text"
-                  required
-                  autoComplete="name"
-                  placeholder="Your name"
-                  className={inputClass}
-                />
-              </div>
-
-              <div>
-                <label htmlFor="contact-email" className={labelClass}>
-                  Email
-                </label>
-                <input
-                  id="contact-email"
-                  name="email"
-                  type="email"
-                  required
-                  autoComplete="email"
-                  placeholder="your@email.com"
-                  className={inputClass}
-                />
-              </div>
-
-              <div>
-                <label htmlFor="contact-message" className={labelClass}>
-                  Message
-                </label>
-                <textarea
-                  id="contact-message"
-                  name="message"
-                  required
-                  rows={5}
-                  placeholder="What are you working on?"
-                  className={`${inputClass} resize-none`}
-                />
-              </div>
-
-              <button
-                type="submit"
-                className="rounded-sm bg-[var(--text-primary)] px-6 py-3 text-sm font-medium text-[var(--bg-primary)] transition-opacity duration-150 hover:opacity-80"
+          <motion.div className="magnetic-wrap" {...inView(2)}>
+            <Magnetic strength={0.45}>
+              <a
+                href={`mailto:${CONTACT_EMAIL}`}
+                className="magnetic-cta"
+                data-cursor="drag"
+                data-cursor-label="EMAIL"
               >
-                Send message
-              </button>
-            </form>
+                <span className="inner">
+                  <span>Get in touch</span>
+                  <ArrowOut />
+                </span>
+              </a>
+            </Magnetic>
+          </motion.div>
 
-            <div className="mt-12">
-              <span className="text-xs uppercase tracking-wider text-[var(--text-secondary)]">
-                Elsewhere
-              </span>
-              <ul className="mt-4 flex flex-wrap gap-6" role="list">
-                {SOCIAL_LINKS.map(({ label, href }) => (
-                  <li key={label}>
-                    <a
-                      href={href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-sm text-[var(--text-secondary)] transition-colors duration-150 hover:text-[var(--text-primary)]"
-                    >
-                      {label} →
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </ScrollReveal>
+          <motion.div className="socials" {...inView(3)}>
+            {SOCIAL_LINKS.map((s) => (
+              <a
+                key={s.label}
+                className="social"
+                href={s.href}
+                target="_blank"
+                rel="noreferrer"
+                data-handle={s.handle}
+              >
+                {s.label}
+              </a>
+            ))}
+          </motion.div>
         </div>
-      </Container>
+      </div>
     </section>
   );
 }
