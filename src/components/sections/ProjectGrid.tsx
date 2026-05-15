@@ -16,7 +16,7 @@ function HoverPreview({
   previewRef,
 }: {
   active: number | null;
-  previewRef: React.RefObject<HTMLDivElement>;
+  previewRef: React.RefObject<HTMLDivElement | null>;
 }) {
   if (typeof window === "undefined") return null;
   const project = active !== null ? PROJECTS[active] : null;
